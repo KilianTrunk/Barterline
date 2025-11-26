@@ -1,0 +1,30 @@
+version: '3.9'
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: davids
+      POSTGRES_USER: davids
+      POSTGRES_PASSWORD: davids
+    ports:
+      - '5432:5432'
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgres://davids:davids@db:5432/davids
+      ADMIN_EMAIL: admin@example.com
+      ADMIN_PASSWORD: change-this-password
+      WALLET_ADDRESS: 0x0000000000000000000000000000000000000000
+      NODE_ENV: production
+    ports:
+      - '3000:3000'
+
+volumes:
+  db_data:

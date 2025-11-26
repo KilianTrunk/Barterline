@@ -1,0 +1,111 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #080b24;
+  --color-surface: #0c112b;
+  --color-surface-subtle: #131832;
+  --color-border: #0c112b;
+  --color-border-subtle: #131832;
+  --color-text: #f5fdff;
+  --color-text-muted: #5e638a;
+  --color-primary: #4658ff;
+  --color-primary-hover: #6b79ff;
+  --color-secondary: #343b64;
+  --color-secondary-hover: #4a5285;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: "Inter", system-ui, sans-serif;
+    background-color: var(--color-bg);
+  }
+
+  button,
+  input,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  transition: outline-color 150ms ease, background-color 150ms ease,
+    border-color 150ms ease, color 150ms ease;
+  cursor: pointer;
+}
+
+button:hover {
+  outline-color: transparent;
+}
+
+button:focus-visible {
+  outline-color: #343c64;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+input:not([readonly]),
+textarea:not([readonly]) {
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  transition: outline-color 150ms ease, background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+input:not([readonly]):hover,
+textarea:not([readonly]):hover {
+  outline-color: #343c64;
+}
+
+input:not([readonly]):focus-visible,
+textarea:not([readonly]):focus-visible {
+  outline-color: #343c64;
+}
+
+input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+@layer utilities {
+  .text-b-sm {
+    font-size: 12px;
+    line-height: 18px;
+    font-weight: 600;
+  }
+
+  .text-b-md {
+    font-size: 14px;
+    line-height: 21px;
+    font-weight: 600;
+  }
+
+  .text-b-lg {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+  }
+}
